@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Unprompt",
+  "version": "0.7.16",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2WIKknBEWXdjFjCGzOba7mq1VtQgdDWRVX2xf1mFn9IhirS+nQi1rheJiL+lytF+6yo0oMJHnukJ+yh8dt7mnsaEBsa7uQLv9vYH0yiVxF9WXuIHaWBAJ3yk6d4A+BINE0BAkGk9+6rW4ow78a4pySpA808CMnrfB8LgIWbMuc4OrB3Vnn+J1CJIzzyVvqfy1wfx3zQh6ih/bfsbPweLlt/i46/qHrMxQp6KxC9s1qMNgvikI9BVsdiYk1pte02Aq/Mxc6wnnO0hB4jKfg8CvH+ZpZc+8w2mNaDrvEpaUvKXdsZZgwKFcQldx1j1umBCVAldBXnAm8+YCN/2fdpx1wIDAQAB",
+  "description": "右键图片或截图，按维度反推提示词；可填关键词生成自定义维度。悬浮窗口内完成反推与设置。",
+  "action": {
+    "default_title": "Unprompt",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "permissions": [
+    "contextMenus",
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting",
+    "declarativeNetRequest",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Unprompt</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+body{background:var(--surface);padding:2px 14px 10px;display:flex;flex-direction:column;gap:8px}
+.head{padding:8px 0 2px}
+#go{width:100%}
+.main.has-result #go{background:var(--surface-2);color:var(--ink-2);
+  border:none;min-height:36px;font-size:13px;font-weight:550}
+.main.has-result #go:hover{background:var(--surface-3);color:var(--ink);opacity:1}
+</style></head><body>
+<div class="head">
+  <button class="backbtn" id="backBtn" hidden title="返回上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>返回</button>
+  <span class="mark" id="mark">U</span><span class="name" id="title">Unprompt</span>
+  <span class="conn" id="conn"></span>
+  <button class="alert" id="alert">未接入</button>
+  <button class="iconbtn" id="settingsBtn" title="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
+  <button class="iconbtn" id="closeBtn" title="关闭">×</button>
+</div>
+<div class="main" id="mainView">
+  <div class="source"><div class="drop" id="drop">
+    <img id="thumb" alt="" draggable="false">
+    <div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>添加 / 粘贴图片</div>
+    <button class="swap" id="swap">换图</button>
+  </div>
+  <div class="shotrow"><button id="shotCrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>截图反推</button></div>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+  <div class="chips" id="chips"></div>
+  <div class="customchips" id="customChips"></div>
+  <div class="errrow" id="errRow"><div class="err" id="err"></div><button class="retry" id="retry">重试</button></div>
+  <div class="resultwrap"><div class="result" id="result"></div><div class="resulthandle" id="resultHandle" title="拖动拉高提示词框，双击恢复"><i></i></div></div>
+  <button class="btn-primary go" id="go" disabled>先添加图片</button>
+  <div class="runrow" id="runrow"><span class="runstatus" id="runstatus"></span><button class="cancel" id="cancel">取消</button></div>
+  <button class="copy" id="copy">复制提示词</button>
+  <div class="bottomrow">
+    <span class="dblnote">右键双击图片</span>
+    <button class="reset" id="reset">重置状态</button>
+  </div>
+  <div class="histsec" id="histSec"><div class="histlist" id="histList"></div><button class="histhead" id="histHead" type="button" aria-label="展开最近记录" aria-expanded="false"><span class="histchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></div>
+</div>
+<div class="settings" id="settingsView">
+  <label style="margin-top:0">接入</label>
+  <div class="modes" id="modes">
+    <button class="mode" data-b="muse">Muse</button>
+    <button class="mode" data-b="chatgpt">ChatGPT</button>
+    <button class="mode" data-b="api">API</button>
+  </div>
+  <div id="pane-muse">
+    <div class="state" id="claudeState" hidden>已接入 Muse</div>
+    <div id="claudeWizard">
+      <div class="row"><button class="btn-ghost" id="openTokens">1 · 打开 token 网站</button></div>
+      <label for="sdkToken">2 · 粘贴 SDK token</label>
+      <input id="sdkToken" type="password" placeholder="mgst_…" autocomplete="off">
+      <label for="contact">3 · 邮箱或手机号收验证码</label>
+      <input id="contact" autocomplete="off">
+      <div class="row"><button class="btn-primary" id="sendOtp">发送验证码</button></div>
+      <div id="otpRow" hidden>
+        <label for="otp">验证码</label>
+        <input id="otp" autocomplete="off">
+        <div class="row"><button class="btn-primary" id="connect">连接</button></div>
+      </div>
+    </div>
+    <div class="row" id="claudeDiscRow" hidden><button class="btn-ghost" id="claudeDisconnect">断开</button></div>
+  </div>
+  <div id="pane-chatgpt" hidden>
+    <div class="state" id="gptState" hidden></div>
+    <div id="gptWizard">
+      <div class="row"><button class="btn-primary" id="gptLogin">登录 ChatGPT</button></div>
+      <div class="note">需 Plus / Pro</div>
+    </div>
+    <div class="row" id="gptDiscRow" hidden><button class="btn-ghost" id="gptDisconnect">退出登录</button></div>
+  </div>
+  <div id="pane-api" hidden>
+    <label for="apiBaseUrl">Base URL</label><input id="apiBaseUrl" placeholder="https://api.openai.com/v1">
+    <label for="apiKey">API Key</label><input id="apiKey" type="password" autocomplete="off">
+    <label for="apiModel">模型</label><input id="apiModel">
+    <div class="row"><button class="btn-primary" id="saveApi">保存</button></div>
+  </div>
+  <label>右键双击</label>
+  <div class="modes" id="dblseg" style="grid-template-columns:repeat(2,1fr)">
+    <button class="mode" data-dbl="on">开</button>
+    <button class="mode" data-dbl="off">关</button>
+  </div>
+  <label>自定义维度</label>
+  <div class="dimrow"><input id="dimKeyword" placeholder="填关键词，如：发型" maxlength="8"><button id="dimGen">生成维度</button></div>
+  <div class="dimmsg" id="dimMsg" hidden></div>
+  <div class="dimlist" id="dimList"></div>
+  <div class="note">接入状态自动保存 · 右键双击图片</div>
+  <div class="err" id="setErr" style="margin-top:10px"></div>
+</div>
+<script type="module" src="sidepanel.js"></script>
+</body></html>

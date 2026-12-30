@@ -1,0 +1,20 @@
+name = "image-to-prompt-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# 部署后绑自定义域名（示例）：prompt.example.com
+# routes = [{ pattern = "prompt.example.com", custom_domain = true }]
+
+[vars]
+SIDE_CHAT_NAME = "Unprompt"
+
+[[durable_objects.bindings]]
+name = "PROMPT_RELAY"
+class_name = "PromptRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PromptRelay"]
+
+# Secrets：CREDENTIAL_ENCRYPTION_KEY / ADMIN_TOKEN（已录入）。
+# 用户 SDK token 由插件向导提交、加密存 DO，不录 secret、不碰后台。

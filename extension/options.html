@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Unprompt · 设置</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+/* 设置页与悬浮窗同形：居中悬浮卡片，不贴边、不全屏 */
+body{background:var(--surface-2);padding:32px 16px}
+.sheet{margin:0 auto;width:384px;max-width:calc(100vw - 32px);
+  background:var(--surface);border:none;border-radius:16px;
+  box-shadow:var(--shadow);padding:4px 14px 16px;box-sizing:border-box}
+.sheet .head{padding:8px 0 2px}
+#msg{font-size:13px;margin-top:16px;color:var(--ink-2);white-space:pre-wrap;line-height:1.7}
+#msg:empty{display:none}
+</style></head><body>
+<div class="sheet">
+<div class="head">
+  <button class="backbtn" id="backBtn" title="返回上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>返回</button>
+  <span class="name">设置</span>
+  <span class="conn" id="conn"></span>
+  <button class="iconbtn" id="closeBtn" title="关闭">×</button>
+</div>
+
+<label>右键双击</label>
+<div class="modes" id="dblseg" style="grid-template-columns:repeat(2,1fr)">
+  <button class="mode" data-dbl="on">开</button>
+  <button class="mode" data-dbl="off">关</button>
+</div>
+
+<label>自定义维度</label>
+  <div class="dimrow"><input id="dimKeyword" placeholder="填关键词，如：发型" maxlength="8"><button id="dimGen">生成维度</button></div>
+  <div class="dimmsg" id="dimMsg" hidden></div>
+  <div class="dimlist" id="dimList"></div>
+
+<label>接入</label>
+<div class="modes">
+  <button class="mode" id="mode-muse">Muse</button>
+  <button class="mode" id="mode-chatgpt">ChatGPT</button>
+  <button class="mode" id="mode-api">API</button>
+</div>
+
+<div id="panel-muse">
+  <div class="state" id="claude-connected" hidden>已接入 Muse</div>
+  <div id="claude-wizard">
+    <div class="row"><button id="openTokens" class="btn-ghost">1 · 打开 token 网站</button></div>
+    <label for="sdkToken">2 · 粘贴 SDK token</label>
+    <input id="sdkToken" type="password" placeholder="mgst_…" autocomplete="off">
+    <label for="contact">3 · 邮箱或手机号收验证码</label>
+    <input id="contact" autocomplete="off">
+    <div class="row"><button id="sendOtp" class="btn-primary">发送验证码</button></div>
+    <div id="otpRow" hidden>
+      <label for="otp">验证码</label>
+      <input id="otp" autocomplete="off">
+      <div class="row"><button id="connect" class="btn-primary">连接</button></div>
+    </div>
+  </div>
+  <div class="row" id="claudeDiscRow" hidden><button id="disconnect" class="btn-ghost">断开</button></div>
+</div>
+
+<div id="panel-chatgpt" hidden>
+  <div class="state" id="gpt-connected" hidden></div>
+  <div id="gpt-wizard">
+    <div class="row"><button id="gptLogin" class="btn-primary">登录 ChatGPT</button></div>
+    <div class="note">需 Plus / Pro</div>
+  </div>
+  <div class="row" id="gptDiscRow" hidden><button id="gptDisconnect" class="btn-ghost">退出登录</button></div>
+</div>
+
+<div id="panel-api" hidden>
+  <label for="apiBaseUrl">Base URL</label><input id="apiBaseUrl" placeholder="https://api.openai.com/v1">
+  <label for="apiKey">API Key</label><input id="apiKey" type="password" autocomplete="off">
+  <label for="apiModel">模型</label><input id="apiModel">
+  <div class="row"><button id="saveApi" class="btn-primary">保存</button></div>
+</div>
+
+<div class="histsec show" id="histSec" style="margin-top:16px"><div class="histlist" id="histList"></div><button class="histhead" id="histHead" type="button" aria-label="展开最近记录" aria-expanded="false"><span class="histchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></div>
+<div class="note" id="histEmpty">暂无反推记录</div>
+<div class="note">接入状态自动保存 · 右键双击图片</div>
+<div id="msg"></div>
+</div>
+<script type="module" src="options.js"></script>
+</body></html>

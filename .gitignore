@@ -1,0 +1,14 @@
+target/
+keys/
+*.pem
+*.crx
+*.zip
+.env
+.env.*
+.wrangler/
+relay/.wrangler/
+preview/
+refs/
+evidence/
+node_modules/
+.DS_Store
